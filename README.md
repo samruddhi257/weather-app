@@ -1,70 +1,82 @@
-# Getting Started with Create React App
+# Weather Forecasting System
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A machine learning based weather forecasting application that predicts daily maximum temperature, minimum temperature, wind speed, and air pressure for four Indian cities. The application combines historical weather data with real-time weather observations to generate 7-day forecasts through an interactive web interface.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+* Predicts maximum temperature, minimum temperature, wind speed, and air pressure
+* Generates 7-day weather forecasts
+* Supports Mumbai, Pune, Nashik, and Nagpur
+* Uses real-time weather data from the Open-Meteo API
+* Interactive frontend built with React
+* FastAPI backend for model inference
 
-### `npm start`
+## Dataset
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Historical weather data spanning approximately 10 years was obtained using Meteostat. The dataset includes:
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+* Maximum temperature
+* Minimum temperature
+* Wind speed
+* Air pressure
 
-### `npm test`
+## Machine Learning
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+The forecasting models were developed using Random Forest Regression.
 
-### `npm run build`
+Feature engineering includes:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+* Cyclical encoding of month and day of the year
+* Lag features (1, 2, 3, and 7 days)
+* Hyperparameter tuning using GridSearchCV
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Separate models were trained for:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+* Maximum temperature
+* Minimum temperature
+* Wind speed
+* Air pressure
 
-### `npm run eject`
+## Tech Stack
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+**Frontend**
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+* React
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+**Backend**
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+* FastAPI
+* Python
 
-## Learn More
+**Machine Learning**
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+* Scikit-learn
+* Pandas
+* NumPy
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+**API**
 
-### Code Splitting
+* Open-Meteo API
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
 
-### Analyzing the Bundle Size
+## Installation
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### Backend
 
-### Making a Progressive Web App
+```bash
+cd backend
+pip install -r requirements.txt
+uvicorn main:app --reload
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### Frontend
 
-### Advanced Configuration
+```bash
+cd frontend
+npm install
+npm start
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## Results
 
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The trained models achieve temperature prediction errors as low as **0.9°C MAE**, while providing daily forecasts for four Indian cities.

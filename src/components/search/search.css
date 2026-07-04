@@ -1,0 +1,13 @@
+.search-container {
+    width: 340px;
+    margin: 160px auto 0 auto;
+    text-align: center;
+}
+
+.search-container h2 {
+    margin-bottom: 24px;
+    color: #1e3a5f;
+    font-size: 34px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
